@@ -45,6 +45,7 @@ function render(action) {
   result = applySearching(result, state, action);
   result = applyFiltering(result, state, action);
   result = applySorting(result, state, action);
+  result = applyPagination(result, state, action);
 
   const start = (state.page - 1) * state.rowsPerPage;
   const end = start + state.rowsPerPage;
@@ -75,6 +76,14 @@ const applyFiltering = initFiltering(sampleTable.filter.elements, {
   searchBySeller: indexes.sellers, // для элемента с именем searchBySeller устанавливаем массив продавцов
 });
 
+
+
+const applySorting = initSorting([
+  // Нам нужно передать сюда массив элементов, которые вызывают сортировку, чтобы изменять их визуальное представление
+  sampleTable.header.elements.sortByDate,
+  sampleTable.header.elements.sortByTotal,
+]);
+
 const applyPagination = initPagination(
   sampleTable.pagination.elements, // элементы пагинации
   (el, page, isCurrent) => {
@@ -87,11 +96,5 @@ const applyPagination = initPagination(
     return el;
   },
 );
-
-const applySorting = initSorting([
-  // Нам нужно передать сюда массив элементов, которые вызывают сортировку, чтобы изменять их визуальное представление
-  sampleTable.header.elements.sortByDate,
-  sampleTable.header.elements.sortByTotal,
-]);
 
 render();
